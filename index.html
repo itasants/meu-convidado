@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Convite Especial - Itauana Santos</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;600;800;900&display=swap" rel="stylesheet">
+<style>
+  body{
+    margin:0;
+    font-family:"Nunito";
+    background:#f5f8fc;
+    color:#1d2b44;
+  }
+
+  /* PÁGINAS */
+  .page{
+    display:none;
+    padding:40px 20px;
+    min-height:100vh;
+  }
+  .active{display:block;}
+
+  /* PÁGINA 1 */
+  .card-center{
+    max-width:700px;
+    margin:0 auto;
+    background:#c6cccf;
+    padding:40px 30px;
+    border-radius:14px;
+    box-shadow:0 10px 35px rgba(0,0,0,0.08);
+    text-align:center;
+  }
+
+  .card-center h1{
+    font-size:32px;
+    font-weight:900;
+    margin:0;
+  }
+
+  .seal{
+    margin:40px auto 0;
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    background:#1b4aa5;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:24px;
+    font-weight:800;
+    cursor:pointer;
+    box-shadow:0 12px 30px rgba(27,74,165,0.3);
+    transition:0.25s;
+  }
+  .seal:hover{transform:scale(1.06);} 
+
+  /* PÁGINA 2 */
+  .content{
+    max-width:800px;
+    margin:0 auto;
+    background:rgb(253, 255, 255);
+    padding:32px;
+    border-radius:14px;
+    box-shadow:0 10px 35px rgba(0,0,0,0.08);
+  }
+
+  h2{
+    margin-top:0;
+    font-size:28px;
+    font-weight:900;
+    text-align:center;
+  }
+
+  .grid{
+    display:grid;
+    gap:21px;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    margin-top:26px;
+  }
+
+  .card{
+    background:#c6cccf;
+    padding:10px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 3px 3px rgba(0,0,0,0.08);
+    
+  }
+
+  .icon{
+    font-size:28px;
+    margin-bottom:6px;
+  }
+
+  strong{
+    display:block;
+    margin-top:3px;
+    font-size:17px;
+  }
+
+  .actions{
+    margin-top:20px;
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+  }
+
+  .btn{
+    flex:1;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    font-size:18px;
+    cursor:pointer;
+    font-weight:700;
+    color:white;
+  }
+
+  .btn.blue{background:#1b4aa5;}
+  .btn.whatsapp{background:#25D366; display:flex; align-items:center; justify-content:center; gap:10px;}
+
+  /* Mapa */
+  .map-wrap{
+    margin-top:25px;
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+  }
+  iframe{
+    width:100%;
+    height:300px;
+    border:0;
+  }
+
+  /* Footer */
+  .dev-footer{
+    margin-top:40px;
+    text-align:center;
+    padding-bottom:40px;
+  }
+  .dev-footer img{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    object-fit:cover;
+  }
+
+  .dev-footer a{
+    font-weight:800;
+    display:block;
+    margin-top:8px;
+    color:#1b4aa5;
+    text-decoration:none;
+  }
+</style>
+</head>
+<body>
+
+<!-- PÁGINA 1 - CARTA -->
+<section id="pagina1" class="page active">
+  <div class="card-center">
+    <h1>Convite Especial</h1>
+    <p>
+      Com imensa alegria e gratidão, convido você para celebrar<br>
+       comigo a conquista da minha Colação de Grau.<br>
+      Sua presença será muito especial para mim!
+      
+    </p>
+
+    <div class="seal" onclick="abrirConvite()">Abra Aqui!</div>
+  </div>
+</section>
+
+<!-- PÁGINA 2 - CONVITE COMPLETO -->
+<section id="pagina2" class="page">
+  <div class="content">
+    <h2>Informações do Evento</h2>
+
+    <!-- Cards -->
+    <div class="grid">
+      <div class="card">
+        <div class="icon">📅</div>
+        <small>DATA</small>
+        <strong>16 de Dezembro de 2025</strong>
+      </div>
+
+      <div class="card">
+        <div class="icon">⏰</div>
+        <small>HORÁRIO</small>
+        <strong>19:00</strong>
+      </div>
+
+      <div class="card" style="grid-column:1/-1;">
+        <div class="icon">📍</div>
+        <small>LOCAL</small>
+        <strong>Auditório da UFPI</strong>
+      </div>
+    </div>
+
+    <!-- Botões -->
+    <div class="actions">
+      <button class="btn blue" onclick="voltarPagina()">⬅️ Voltar</button>
+
+      <button class="btn whatsapp" id="btn-confirm">
+        <img src="https://cdn-icons-png.flaticon.com/512/124/124034.png" width="22">
+        Confirmar Presença
+      </button>
+    </div>
+
+    <!-- Mapa --><br>
+ <h2>conto com sua presença!</h2>
+
+  <!-- Footer -->
+  <div class="dev-footer">
+
+    <a href="https://instagram.com/_Itauanna" target="_blank">Desenvolvido por Itauana Santos</a>
+  </div>
+</section>
+
+<script>
+/* FUNÇÃO DO SELO - ABRIR A PÁGINA 2 */
+function abrirConvite(){
+  document.getElementById("pagina1").classList.remove("active");
+  document.getElementById("pagina2").classList.add("active");
+}
+
+/* BOTÃO VOLTAR */
+function voltarPagina(){
+  document.getElementById("pagina2").classList.remove("active");
+  document.getElementById("pagina1").classList.add("active");
+}
+
+/* CONFIRMAR PELO WHATSAPP */
+document.getElementById("btn-confirm").onclick = function(){
+ // <-- coloque seu número aqui
+  const msg = encodeURIComponent("Olá Itauana, confirmo minha presença!");
+  window.open(`https://wa.me/5589981470482`, "_blank");
+};
+</script>
+
+</body>
+</html>
